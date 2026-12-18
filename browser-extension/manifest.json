@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "Omarchy Authenticator",
+  "version": "1.0.1",
+  "description": "Detects 2FA and OTP fields and auto-fills codes from Omarchy Authenticator, with a manual prompt fallback.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA7GIRlO0m6kuHMvJeXVEri9PLg/bWDb/MEbRK+q6iH7Vc8fBXYLSCWaIwcvTp8Qqxcyxrx/0fO9KQZVqXiSWujQvdlPDWDKPA8AmYR1Rfylhk9tIlg3dbbhqmpgfHLHb4JQ3q/rtKpWTnZJMj7R7qKZuPhw4gT4sGIRzpL9C0gnV6PyzMJg1+5ke7zMSyUOA05rvkY8+10cKEh79YsU6E/xFNrmd9HSx+L6MPRnCBKRce3Sbr0on/EXYE4XFO5iBFA6JdXGmTK5aokirgRXpR9PjTT8WidVrZg55BYnwtZmn26CZ8svnTAoNkqk8AkxGX43SOOKTGV+QeIIFv2vA0pwIDAQAB",
+  "permissions": [
+    "activeTab",
+    "tabs",
+    "nativeMessaging",
+    "storage"
+  ],
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  },
+  "action": {
+    "default_title": "Omarchy Authenticator"
+  },
+  "commands": {
+    "fill-otp": {
+      "suggested_key": {
+        "default": "Alt+Shift+A"
+      },
+      "description": "Fill or prompt 2FA code for the current page"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*/*",
+        "http://*/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ]
+}

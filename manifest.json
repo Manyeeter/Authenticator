@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "manyeeter.authenticator",
+  "name": "Authenticator",
+  "version": "1.2.0",
+  "author": "manyeeter",
+  "description": "TOTP & HOTP authenticator codes in the Omarchy bar, with bulk, Aegis/2FAS/CSV, and Google Authenticator import.",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Authenticator",
+    "description": "TOTP authenticator codes with a popup to add, import, copy, and remove accounts.",
+    "category": "Tools",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}
